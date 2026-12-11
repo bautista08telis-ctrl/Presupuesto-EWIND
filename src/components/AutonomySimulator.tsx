@@ -30,18 +30,19 @@ import {
 
 type DrivingProfile = 'ciudad' | 'mixto' | 'ruta';
 type ClimateProfile = 'eco' | 'intenso';
-type StandardTab = 'real' | 'wltp' | 'cltc';
+type StandardTab = 'real' | 'wltp' | 'nedc' | 'cltc';
 type ChargeTab = 'rapida' | 'lenta';
 
 const BATTERY_KWH = 70.39;
 const CLTC_KM = 610;
-const WLTP_KM = 510;
+const NEDC_KM = 520;
+const WLTP_KM = 460;
 const V2L_MAX_WATTS = 6600;
 
 const REAL_RANGE_MATRIX: Record<DrivingProfile, Record<ClimateProfile, number>> = {
-  ciudad: { eco: 495, intenso: 455 },
-  mixto: { eco: 475, intenso: 435 },
-  ruta: { eco: 445, intenso: 410 },
+  ciudad: { eco: 460, intenso: 415 },
+  mixto: { eco: 430, intenso: 385 },
+  ruta: { eco: 380, intenso: 345 },
 };
 
 const DRIVING_OPTIONS: Array<{
@@ -110,23 +111,32 @@ export const AutonomySimulator: React.FC = () => {
   const displayRangeKm =
     activeStandard === 'cltc'
       ? CLTC_KM
-      : activeStandard === 'wltp'
-        ? WLTP_KM
-        : realRangeKm;
+      : activeStandard === 'nedc'
+        ? NEDC_KM
+        : activeStandard === 'wltp'
+          ? WLTP_KM
+          : realRangeKm;
 
   const displayStandardMeta = useMemo(() => {
     if (activeStandard === 'cltc') {
       return {
-        badge: 'Ficha Oficial CLTC',
+        badge: 'Homologación CLTC',
         prefix: '',
-        caption: 'Ciclo oficial de homologación publicado en ficha técnica.',
+        caption: 'Autonomía mixta oficial homologada en ciclo CLTC (610 km).',
+      };
+    }
+    if (activeStandard === 'nedc') {
+      return {
+        badge: 'Homologación NEDC',
+        prefix: '',
+        caption: 'Autonomía mixta oficial homologada en ciclo NEDC (520 km).',
       };
     }
     if (activeStandard === 'wltp') {
       return {
-        badge: 'Referencia WLTP (est.)',
-        prefix: '~',
-        caption: 'Referencia orientativa europea combinada (estimación técnica).',
+        badge: 'Homologación WLTP',
+        prefix: '',
+        caption: 'Autonomía mixta oficial homologada en ciclo WLTP (460 km).',
       };
     }
     return {
@@ -331,27 +341,34 @@ export const AutonomySimulator: React.FC = () => {
               </p>
             </div>
 
-            {/* 3 Tappable Benchmark Standard Cards */}
-            <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            {/* 4 Tappable Benchmark Standard Cards (CLTC, NEDC, WLTP, Real) */}
+            <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
               {[
                 {
                   id: 'cltc' as const,
-                  title: 'Ciclo CLTC',
-                  sub: 'Ficha oficial',
+                  title: 'CLTC',
+                  sub: 'Oficial',
                   value: `${CLTC_KM} km`,
                   pct: 100,
                 },
                 {
+                  id: 'nedc' as const,
+                  title: 'NEDC',
+                  sub: 'Oficial',
+                  value: `${NEDC_KM} km`,
+                  pct: Math.round((NEDC_KM / CLTC_KM) * 100),
+                },
+                {
                   id: 'wltp' as const,
-                  title: 'Ref. WLTP',
-                  sub: 'Estimación europea',
-                  value: `~${WLTP_KM} km`,
+                  title: 'WLTP',
+                  sub: 'Oficial',
+                  value: `${WLTP_KM} km`,
                   pct: Math.round((WLTP_KM / CLTC_KM) * 100),
                 },
                 {
                   id: 'real' as const,
                   title: 'Uso Real',
-                  sub: 'Según tu perfil',
+                  sub: 'Tu perfil',
                   value: `~${realRangeKm} km`,
                   pct: Math.round((realRangeKm / CLTC_KM) * 100),
                 },
@@ -363,22 +380,22 @@ export const AutonomySimulator: React.FC = () => {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => setActiveStandard(std.id)}
-                    className={`flex min-h-[78px] flex-col justify-between rounded-2xl p-3 text-left transition-all duration-200 ${
+                    className={`flex min-h-[84px] flex-col justify-between rounded-2xl p-3 text-left transition-all duration-200 ${
                       isSelected
                         ? 'glow-border-plasma bg-plasma/15 text-ink'
                         : 'border border-white/10 bg-[#0B0F1A]/80 text-ink-muted hover:border-alice/35 hover:text-ink'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <div>
+                    <div>
+                      <div className="flex items-center justify-between gap-1">
                         <p className="text-xs font-semibold text-ink">{std.title}</p>
-                        <p className="text-[11px] text-ink-muted">{std.sub}</p>
+                        <span className="text-[10px] text-ink-muted">{std.sub}</span>
                       </div>
-                      <span className="font-mono text-base font-bold text-ink">
+                      <p className="mt-1 whitespace-nowrap font-mono text-base font-bold text-ink">
                         {std.value}
-                      </span>
+                      </p>
                     </div>
-                    <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                    <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                       <div
                         className={`h-full rounded-full transition-all duration-300 ${
                           std.id === 'real'
@@ -490,7 +507,7 @@ export const AutonomySimulator: React.FC = () => {
                     Resultado real estimado
                   </p>
                   <p className="text-xs text-ink/90">
-                    Rango real típico: 410–495 km según perfil
+                    Rango real típico: 345–460 km según perfil
                   </p>
                 </div>
                 <span className="font-mono text-2xl font-bold text-ink">

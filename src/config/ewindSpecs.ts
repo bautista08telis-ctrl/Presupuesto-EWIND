@@ -95,11 +95,11 @@ export const EWIND_COMMERCIAL = {
       tagline: 'Cámara 360° · ADAS completo · Techo panorámico · Portón eléctrico · 8 parlantes',
     },
   },
-  priceNote: 'Precios vigentes al día de hoy, sujetos a variación sin previo aviso.',
+  priceNote: 'Precios vigentes hasta el 11/12, sujetos a variación sin previo aviso.',
   legalDisclaimer:
     'Página de carácter estrictamente informativo. No constituye contrato ni oferta vinculante.',
   autonomyDisclaimer:
-    '610 km corresponde al ciclo de homologación CLTC de ficha técnica. La autonomía real depende de velocidad, clima, climatización y estilo de manejo (referencia WLTP ~510 km est.; uso real típico ~450–480 km est.).',
+    'Autonomía mixta homologada: 610 km (CLTC), 520 km (NEDC) y 460 km (WLTP). La autonomía real varía según velocidad, clima, climatización y estilo de manejo.',
 };
 
 export const EWIND_COLORS: EwindColorOption[] = [
@@ -254,7 +254,7 @@ export const XRAY_HOTSPOTS: XRayHotspot[] = [
     xPercent: 25,
     yPercent: 53,
     title: 'Motor Síncrono de Imanes Permanentes',
-    metric: '165 kW (224 cv) · 210 Nm',
+    metric: '165 kW (220 cv) · 210 Nm',
     detail:
       'Tracción delantera silenciosa con aceleración de 0 a 100 km/h en 8,9 s y velocidad máxima de 170 km/h.',
     category: 'motor',

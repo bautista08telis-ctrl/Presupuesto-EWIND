@@ -304,7 +304,9 @@ export const ColorStudio: React.FC<ColorStudioProps> = ({
                     Consultar {versionMeta.name} en {selectedColor.name}
                     <span className="block font-mono text-[11px] font-normal text-emerald-200">
                       {versionMeta.priceFormatted} · {EWIND_COMMERCIAL.advisorName} ·{' '}
-                      {EWIND_COMMERCIAL.whatsappDisplay}
+                      <span className="whitespace-nowrap">
+                        {EWIND_COMMERCIAL.whatsappDisplay}
+                      </span>
                     </span>
                   </span>
                 </a>

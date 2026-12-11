@@ -31,13 +31,13 @@ const HERO_METRICS = [
     id: 'range',
     value: '610 km',
     label: 'Autonomía CLTC',
-    sub: '~450–480 km uso real',
+    sub: '520 NEDC · 460 WLTP',
     icon: BatteryCharging,
   },
   {
     id: 'power',
     value: '165 kW',
-    label: 'Potencia (224 cv)',
+    label: 'Potencia (220 cv)',
     sub: '210 Nm · Motor PMSM',
     icon: Gauge,
   },
@@ -149,12 +149,12 @@ export const HeroStage: React.FC<HeroStageProps> = ({
 
             {/* Instant Interactive Comfort | Luxury Price Switcher */}
             <div className="glass-obsidian rounded-2xl p-3 sm:p-3.5">
-              <div className="mb-2 flex items-center justify-between px-1">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-1.5 px-1">
                 <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
                   Elegí tu versión
                 </span>
-                <span className="font-mono text-[11px] text-plasma-bright">
-                  +USD 3.000 Full ADAS &amp; Techo
+                <span className="inline-flex items-center whitespace-nowrap rounded-full border border-plasma/35 bg-plasma/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-plasma-bright">
+                  Vigente hasta el 11/12
                 </span>
               </div>
 
@@ -223,10 +223,15 @@ export const HeroStage: React.FC<HeroStageProps> = ({
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-2xl border border-emerald-400/50 bg-gradient-to-r from-emerald-500/25 via-teal-500/25 to-plasma/30 px-5 py-3 text-[15px] font-semibold text-ink shadow-[0_0_28px_-6px_rgba(52,211,153,0.65)] transition-all duration-200 hover:border-emerald-300/80 hover:brightness-110"
+                className="inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-2xl border border-emerald-400/50 bg-gradient-to-r from-emerald-500/25 via-teal-500/25 to-plasma/30 px-4 py-2.5 text-left text-[15px] font-semibold text-ink shadow-[0_0_28px_-6px_rgba(52,211,153,0.65)] transition-all duration-200 hover:border-emerald-300/80 hover:brightness-110"
               >
                 <MessageCircle className="h-5 w-5 shrink-0 text-emerald-300" />
-                <span>Consultar con {EWIND_COMMERCIAL.advisorName}</span>
+                <span className="leading-tight">
+                  <span className="block">Consultar con {EWIND_COMMERCIAL.advisorName}</span>
+                  <span className="block whitespace-nowrap font-mono text-xs font-medium text-emerald-200">
+                    WhatsApp · {EWIND_COMMERCIAL.whatsappDisplay}
+                  </span>
+                </span>
               </a>
 
               <button
