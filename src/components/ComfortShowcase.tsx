@@ -1,81 +1,24 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  Armchair,
   ChevronLeft,
   ChevronRight,
   Crown,
   Maximize2,
+  Monitor,
+  Package,
+  Radio,
   ShieldCheck,
   Sparkles,
-  Sun,
-  Wind,
   X,
   ZoomIn,
   ZoomOut,
-  Armchair,
-  Package,
-  Monitor,
-  Radio,
 } from 'lucide-react';
 import {
   COMFORT_CARDS,
   EWIND_COMMERCIAL,
   type ComfortCardItem,
-  type EwindVersionId,
 } from '../config/ewindSpecs';
-
-export interface ComfortShowcaseProps {
-  selectedVersion: EwindVersionId;
-  onSelectVersion: (version: EwindVersionId) => void;
-}
-
-interface AmbientMood {
-  id: string;
-  name: string;
-  subtitle: string;
-  hex: string;
-  glowRgba: string;
-  softRgba: string;
-  borderRgba: string;
-}
-
-const AMBIENT_MOODS: AmbientMood[] = [
-  {
-    id: 'alice',
-    name: 'Alice Blue',
-    subtitle: 'Firma oficial EWIND',
-    hex: '#89B6E8',
-    glowRgba: 'rgba(137, 182, 232, 0.36)',
-    softRgba: 'rgba(137, 182, 232, 0.14)',
-    borderRgba: 'rgba(137, 182, 232, 0.5)',
-  },
-  {
-    id: 'aurora',
-    name: 'Aurora Cyan',
-    subtitle: 'Pulso eléctrico nocturno',
-    hex: '#38BDF8',
-    glowRgba: 'rgba(56, 189, 248, 0.38)',
-    softRgba: 'rgba(56, 189, 248, 0.14)',
-    borderRgba: 'rgba(56, 189, 248, 0.55)',
-  },
-  {
-    id: 'violet',
-    name: 'Violet Pulse',
-    subtitle: 'Atmósfera lounge',
-    hex: '#A78BFA',
-    glowRgba: 'rgba(167, 139, 250, 0.36)',
-    softRgba: 'rgba(167, 139, 250, 0.14)',
-    borderRgba: 'rgba(167, 139, 250, 0.5)',
-  },
-  {
-    id: 'amber',
-    name: 'Warm Amber',
-    subtitle: 'Calidez en ruta',
-    hex: '#F59E0B',
-    glowRgba: 'rgba(245, 158, 11, 0.32)',
-    softRgba: 'rgba(245, 158, 11, 0.13)',
-    borderRgba: 'rgba(245, 158, 11, 0.48)',
-  },
-];
 
 const CABIN_PILLARS = [
   {
@@ -109,11 +52,7 @@ const BENTO_SPANS = [
   'lg:col-span-6',
 ];
 
-export const ComfortShowcase: React.FC<ComfortShowcaseProps> = ({
-  selectedVersion,
-  onSelectVersion,
-}) => {
-  const [activeMood, setActiveMood] = useState<AmbientMood>(AMBIENT_MOODS[0]);
+export const ComfortShowcase: React.FC = () => {
   const [activeSlide, setActiveSlide] = useState<number>(0);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [isZoomed, setIsZoomed] = useState<boolean>(false);
@@ -208,13 +147,6 @@ export const ComfortShowcase: React.FC<ComfortShowcaseProps> = ({
       data-reveal
       className="relative overflow-hidden py-16 sm:py-24"
     >
-      {/* Subtle ambient background glow synced with mood bar */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-12 mx-auto h-[420px] max-w-4xl rounded-full blur-[120px] transition-colors duration-700"
-        style={{ background: activeMood.softRgba }}
-      />
-
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl">
@@ -238,205 +170,11 @@ export const ComfortShowcase: React.FC<ComfortShowcaseProps> = ({
           </p>
         </div>
 
-        {/* Interactive Ambient Lighting Mood Stage */}
-        <div
-          className="mt-8 overflow-hidden rounded-3xl border bg-[#0E131F]/85 backdrop-blur-xl transition-all duration-500 sm:mt-10"
-          style={{
-            borderColor: activeMood.borderRgba,
-            boxShadow: `0 24px 56px -24px rgba(0, 0, 0, 0.85), 0 0 42px -16px ${activeMood.glowRgba}`,
-          }}
-        >
-          <div className="grid grid-cols-1 lg:grid-cols-12">
-            {/* Ambient Cabin Preview Image */}
-            <div
-              onClick={() => openLightbox(1)}
-              className="relative aspect-[16/10] w-full cursor-pointer overflow-hidden bg-[#07090F] lg:col-span-7 lg:aspect-auto lg:min-h-[340px]"
-            >
-              <img
-                src="./photos/ewind-cabin-ambient.webp"
-                alt="Cabina JMEV EWIND con techo panorámico e iluminación ambiental"
-                loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-700"
-              />
-
-              {/* Dynamic Ambient Light Aura Layers */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 transition-all duration-500"
-                style={{
-                  background: `radial-gradient(ellipse 78% 48% at 50% 18%, ${activeMood.glowRgba} 0%, transparent 65%), radial-gradient(ellipse 85% 42% at 50% 88%, ${activeMood.glowRgba} 0%, transparent 68%)`,
-                  mixBlendMode: 'screen',
-                }}
-              />
-              {/* Dashboard glowing neon accent filament */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-8 top-[54%] h-[2px] rounded-full opacity-80 blur-[1px] transition-all duration-500"
-                style={{
-                  background: `linear-gradient(90deg, transparent 0%, ${activeMood.hex} 30%, #F4F6FA 50%, ${activeMood.hex} 70%, transparent 100%)`,
-                  boxShadow: `0 0 18px 3px ${activeMood.hex}`,
-                }}
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07090F]/85 via-transparent to-[#07090F]/35"
-              />
-
-              {/* Top overlays */}
-              <div className="absolute left-3.5 right-3.5 top-3.5 flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#07090F]/80 px-3 py-1.5 text-xs font-medium text-[#F4F6FA] backdrop-blur-md">
-                  <span
-                    className="h-2.5 w-2.5 rounded-full"
-                    style={{
-                      backgroundColor: activeMood.hex,
-                      boxShadow: `0 0 10px ${activeMood.hex}`,
-                    }}
-                  />
-                  <span>Atmósfera: {activeMood.name}</span>
-                </span>
-
-                <button
-                  type="button"
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    openLightbox(1);
-                  }}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/15 bg-[#07090F]/80 px-3.5 py-2 text-xs font-medium text-[#F4F6FA] backdrop-blur-md transition hover:border-[#89B6E8]/60 hover:bg-[#151C2C]"
-                  aria-label="Ampliar fotografía de cabina con iluminación ambiental"
-                >
-                  <Maximize2 className="h-3.5 w-3.5 text-[#38BDF8]" />
-                  <span>Ampliar 2×</span>
-                </button>
-              </div>
-
-              {/* Bottom caption inside visual */}
-              <div className="absolute bottom-3.5 left-3.5 right-3.5 flex flex-wrap items-end justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/35 bg-[#07090F]/85 px-3 py-1 text-xs font-semibold text-[#7DD3FC] backdrop-blur-md">
-                    <Sun className="h-3.5 w-3.5" />
-                    Techo panorámico
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#07090F]/85 px-3 py-1 text-xs font-semibold text-[#F4F6FA] backdrop-blur-md">
-                    <Sparkles className="h-3.5 w-3.5 text-[#89B6E8]" />
-                    Iluminación ambiental
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Ambient Mood Bar & Luxury Highlight Panel */}
-            <div className="flex flex-col justify-between p-5 sm:p-6 lg:col-span-5 lg:p-7">
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#89B6E8]">
-                    Simulador de Luz Ambiental
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-[#38BDF8]/35 bg-[#38BDF8]/10 px-2.5 py-1 text-[11px] font-semibold text-[#7DD3FC]">
-                    <Crown className="h-3 w-3" />
-                    Luxury
-                  </span>
-                </div>
-
-                <h3 className="mt-2 font-display text-xl font-bold text-[#F4F6FA] sm:text-2xl">
-                  Personalizá la atmósfera de cabina
-                </h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-[#C5D0E2]">
-                  Tocá los tonos para previsualizar el aura interior. En versión{' '}
-                  <strong className="text-[#F4F6FA]">Luxury</strong>, el techo
-                  panorámico y la iluminación ambiental se suman al filtro{' '}
-                  <strong className="text-[#F4F6FA]">PM 2.5</strong> y
-                  purificador de iones negativos.
-                </p>
-
-                {/* 4 Interactive Mood Swatch Buttons (>=44px touch targets) */}
-                <div
-                  className="mt-5 grid grid-cols-2 gap-2.5"
-                  role="radiogroup"
-                  aria-label="Seleccionar tono de iluminación ambiental"
-                >
-                  {AMBIENT_MOODS.map((mood) => {
-                    const isSelected = activeMood.id === mood.id;
-                    return (
-                      <button
-                        key={mood.id}
-                        type="button"
-                        role="radio"
-                        aria-checked={isSelected}
-                        onClick={() => setActiveMood(mood)}
-                        className={`flex min-h-[48px] items-center gap-3 rounded-2xl border px-3.5 py-2.5 text-left transition-all ${
-                          isSelected
-                            ? 'bg-[#151C2C] text-[#F4F6FA]'
-                            : 'border-white/10 bg-[#07090F]/70 text-[#C5D0E2] hover:border-white/25 hover:bg-[#151C2C]/60'
-                        }`}
-                        style={
-                          isSelected
-                            ? {
-                                borderColor: mood.borderRgba,
-                                boxShadow: `0 0 22px -8px ${mood.glowRgba}`,
-                              }
-                            : undefined
-                        }
-                      >
-                        <span
-                          className="h-5 w-5 shrink-0 rounded-full border border-white/30"
-                          style={{
-                            backgroundColor: mood.hex,
-                            boxShadow: isSelected
-                              ? `0 0 12px ${mood.hex}`
-                              : 'none',
-                          }}
-                        />
-                        <span className="min-w-0">
-                          <span className="block truncate text-sm font-semibold text-[#F4F6FA]">
-                            {mood.name}
-                          </span>
-                          <span className="block truncate text-[11px] text-[#9AA8C1]">
-                            {mood.subtitle}
-                          </span>
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Version Status Callout */}
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#07090F]/75 p-3.5">
-                <div className="flex items-center gap-2.5 text-sm text-[#C5D0E2]">
-                  <Wind className="h-4 w-4 shrink-0 text-[#38BDF8]" />
-                  <span>
-                    {selectedVersion === 'luxury' ? (
-                      <>
-                        <strong className="text-[#F4F6FA]">Luxury activa:</strong>{' '}
-                        incluye techo panorámico, luz ambiental, PM 2.5 e ionizador.
-                      </>
-                    ) : (
-                      <>
-                        <strong className="text-[#F4F6FA]">Comfort activa:</strong>{' '}
-                        climatizador bizona + salidas traseras de serie.
-                      </>
-                    )}
-                  </span>
-                </div>
-                {selectedVersion === 'comfort' && (
-                  <button
-                    type="button"
-                    onClick={() => onSelectVersion('luxury')}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#38BDF8]/40 bg-[#38BDF8]/15 px-3.5 py-2 text-xs font-semibold text-[#7DD3FC] transition hover:bg-[#38BDF8]/25"
-                  >
-                    <Crown className="h-3.5 w-3.5" />
-                    <span>Ver versión Luxury</span>
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-
         {/* Mobile Carousel Controls */}
         <div className="mt-8 flex items-center justify-between gap-4 lg:hidden">
           <p className="text-sm font-medium text-[#9AA8C1]">
-            Deslizá para recorrer la cabina ({activeSlide + 1}/{COMFORT_CARDS.length})
+            Deslizá para recorrer la cabina ({activeSlide + 1}/
+            {COMFORT_CARDS.length})
           </p>
           <div className="flex items-center gap-2">
             <button
@@ -464,7 +202,7 @@ export const ComfortShowcase: React.FC<ComfortShowcaseProps> = ({
         <div
           ref={carouselRef}
           onScroll={handleCarouselScroll}
-          className="no-scrollbar -mx-4 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 sm:-mx-6 sm:px-6 lg:mx-0 lg:mt-8 lg:grid lg:grid-cols-12 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0"
+          className="no-scrollbar -mx-4 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 sm:-mx-6 sm:px-6 lg:mx-0 lg:mt-10 lg:grid lg:grid-cols-12 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0"
         >
           {COMFORT_CARDS.map((card, index) => (
             <article

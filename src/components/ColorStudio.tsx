@@ -98,7 +98,7 @@ export const ColorStudio: React.FC<ColorStudioProps> = ({
             <div className="inline-flex items-center gap-2 rounded-full border border-alice/30 bg-alice/10 px-3.5 py-1.5">
               <Palette className="h-3.5 w-3.5 text-alice-soft" />
               <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-alice-soft">
-                Estudio de Color Oficial · 5 Tonos
+                Estudio de Color Oficial · {EWIND_COLORS.length} Colores
               </span>
             </div>
             <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl lg:text-5xl">
@@ -106,7 +106,7 @@ export const ColorStudio: React.FC<ColorStudioProps> = ({
               <span className="text-gradient-alice">EWIND.</span>
             </h2>
             <p className="mt-2.5 text-[15px] leading-relaxed text-ink/80 sm:text-base">
-              Cinco acabados oficiales de fábrica sobre carrocería SUV, llantas de
+              {EWIND_COLORS.length} acabados oficiales de fábrica sobre carrocería SUV, llantas de
               aleación de aluminio de 19&quot; y firma lumínica LED continua.
             </p>
           </div>
@@ -207,17 +207,15 @@ export const ColorStudio: React.FC<ColorStudioProps> = ({
 
           {/* Interactive Swatches + Highlights + WhatsApp CTA */}
           <div className="border-t border-white/10 p-4 sm:p-6">
-            {/* 5 Official Touch-Friendly Swatch Pills */}
+            {/* Official Touch-Friendly Swatch Pills */}
             <div
               role="radiogroup"
               aria-label="Colores oficiales del JMEV EWIND"
-              className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5"
+              className="grid grid-cols-2 gap-2.5 sm:grid-cols-4"
             >
-              {EWIND_COLORS.map((color, idx) => {
+              {EWIND_COLORS.map((color) => {
                 const isSelected = color.id === selectedColor.id;
                 const isLightSwatch = color.id === 'blanco';
-                const spanClass =
-                  idx === EWIND_COLORS.length - 1 ? 'col-span-2 sm:col-span-1' : '';
                 return (
                   <button
                     key={color.id}
@@ -225,7 +223,7 @@ export const ColorStudio: React.FC<ColorStudioProps> = ({
                     role="radio"
                     aria-checked={isSelected}
                     onClick={() => onSelectColor(color)}
-                    className={`flex min-h-[52px] items-center gap-3 rounded-2xl px-3.5 py-2.5 text-left transition-all duration-200 ${spanClass} ${
+                    className={`flex min-h-[52px] items-center gap-3 rounded-2xl px-3.5 py-2.5 text-left transition-all duration-200 ${
                       isSelected
                         ? 'bg-[#151C2C] text-ink'
                         : 'border border-white/10 bg-[#0D121E]/85 text-ink-muted hover:border-white/25 hover:text-ink'

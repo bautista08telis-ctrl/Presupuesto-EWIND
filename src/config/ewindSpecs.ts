@@ -27,7 +27,7 @@ export interface EwindCategoryMeta {
 }
 
 export interface EwindColorOption {
-  id: 'azul-alice' | 'azul' | 'purpura' | 'negro' | 'blanco';
+  id: 'azul-alice' | 'blanco' | 'negro' | 'gris';
   name: string;
   swatchHex: string;
   glowHex: string;
@@ -106,37 +106,30 @@ export const EWIND_COLORS: EwindColorOption[] = [
   {
     id: 'azul-alice',
     name: 'Azul Alice',
-    swatchHex: '#89B6E8',
+    swatchHex: '#8BB8E8',
     glowHex: '#89B6E8',
     imageSrc: './colors/ewind-azul-alice.webp',
   },
   {
-    id: 'azul',
-    name: 'Azul',
-    swatchHex: '#1D4ED8',
-    glowHex: '#38BDF8',
-    imageSrc: './colors/ewind-azul.webp',
-  },
-  {
-    id: 'purpura',
-    name: 'Púrpura',
-    swatchHex: '#6D28D9',
-    glowHex: '#A78BFA',
-    imageSrc: './colors/ewind-purpura.webp',
+    id: 'blanco',
+    name: 'Blanco',
+    swatchHex: '#F2F4F8',
+    glowHex: '#E2E8F0',
+    imageSrc: './colors/ewind-blanco.webp',
   },
   {
     id: 'negro',
     name: 'Negro',
-    swatchHex: '#111622',
-    glowHex: '#64748B',
+    swatchHex: '#14161D',
+    glowHex: '#475569',
     imageSrc: './colors/ewind-negro.webp',
   },
   {
-    id: 'blanco',
-    name: 'Blanco',
-    swatchHex: '#EDF2F7',
-    glowHex: '#CBD5E1',
-    imageSrc: './colors/ewind-blanco.webp',
+    id: 'gris',
+    name: 'Gris',
+    swatchHex: '#8A93A2',
+    glowHex: '#94A3B8',
+    imageSrc: './colors/ewind-gris.webp',
   },
 ];
 
@@ -975,8 +968,8 @@ export const EWIND_SPECS: EwindSpecRow[] = [
     id: 'dis-color-carroceria',
     category: 'diseno',
     label: 'Color de la carrocería',
-    comfort: 'Azul Alice, Azul, Púrpura, Negro, Blanco',
-    luxury: 'Azul Alice, Azul, Púrpura, Negro, Blanco',
+    comfort: 'Azul Alice, Blanco, Negro, Gris',
+    luxury: 'Azul Alice, Blanco, Negro, Gris',
   },
   {
     id: 'dis-faros-delanteros',

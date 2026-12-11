@@ -207,10 +207,7 @@ export const App: React.FC = () => {
           whatsappHref={whatsappHref}
         />
 
-        <ComfortShowcase
-          selectedVersion={selectedVersion}
-          onSelectVersion={setSelectedVersion}
-        />
+        <ComfortShowcase />
 
         <XRayAdasScanner
           selectedVersion={selectedVersion}

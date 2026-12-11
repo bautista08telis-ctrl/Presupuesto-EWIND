@@ -12,6 +12,7 @@ import {
   Zap,
 } from 'lucide-react';
 import {
+  EWIND_COLORS,
   EWIND_COMMERCIAL,
   type EwindColorOption,
   type EwindVersionId,
@@ -402,7 +403,7 @@ const VehicleHeroCard: React.FC<VehicleHeroCardProps> = ({
           className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-alice/30 bg-alice/10 px-3 py-1 text-xs font-semibold text-alice-soft transition-colors duration-200 hover:border-plasma/60 hover:text-ink"
         >
           <Palette className="h-3.5 w-3.5" />
-          <span>5 colores</span>
+          <span>{EWIND_COLORS.length} colores</span>
         </button>
       </div>
     </div>
